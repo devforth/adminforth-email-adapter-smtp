@@ -32,4 +32,22 @@ export interface AdapterOptions {
     user: string;
     pass: string;
   };
+
+  /**
+   * How long to wait for the connection to the server to open, in milliseconds.
+   * Defaults to `10000`.
+   */
+  connectionTimeout?: number;
+
+  /**
+   * How long to wait for the server's greeting once connected, in milliseconds.
+   * Defaults to `10000`.
+   */
+  greetingTimeout?: number;
+
+  /**
+   * How long the connection may stay idle, waiting for the server to respond,
+   * before sending fails, in milliseconds. Defaults to `60000`.
+   */
+  socketTimeout?: number;
 }
