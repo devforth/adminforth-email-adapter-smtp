@@ -17,6 +17,15 @@ export interface AdapterOptions {
   secure?: boolean;
 
   /**
+   * Refuse to send over an unencrypted connection: when `secure` is `false`,
+   * the connection must be upgraded with STARTTLS or sending fails, so
+   * credentials and email content never go over the network in plain text.
+   * Defaults to `true`. Set to `false` only for a trusted local relay or a dev
+   * mail catcher (e.g. Mailpit) that has no TLS.
+   */
+  requireTLS?: boolean;
+
+  /**
    * SMTP credentials. Omit for servers that accept mail without authentication.
    */
   auth?: {

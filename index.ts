@@ -2,6 +2,8 @@ import type { EmailAdapter } from "adminforth";
 import nodemailer, { type Mail } from "nodemailer";
 import type { AdapterOptions } from "./types.js";
 
+const MAX_PORT = 65535;
+
 export default class EmailAdapterSmtp implements EmailAdapter {
   options: AdapterOptions;
   private transporter: Mail;
@@ -12,6 +14,7 @@ export default class EmailAdapterSmtp implements EmailAdapter {
       host: options.host,
       port: options.port,
       secure: options.secure,
+      requireTLS: options.requireTLS ?? true,
       auth: options.auth,
     });
   }
@@ -20,8 +23,9 @@ export default class EmailAdapterSmtp implements EmailAdapter {
     if (!this.options.host) {
       throw new Error("SMTP host is required");
     }
-    if (!this.options.port) {
-      throw new Error("SMTP port is required");
+    const { port } = this.options;
+    if (!Number.isInteger(port) || port < 1 || port > MAX_PORT) {
+      throw new Error(`SMTP port must be an integer from 1 to ${MAX_PORT}, got ${port}`);
     }
   }
 
@@ -37,7 +41,7 @@ export default class EmailAdapterSmtp implements EmailAdapter {
       return { ok: true };
     } catch (error) {
       console.error("SMTP send error:", error);
-      return { error: error.message, ok: false };
+      return { error: "Failed to send email", ok: false };
     }
   }
 }

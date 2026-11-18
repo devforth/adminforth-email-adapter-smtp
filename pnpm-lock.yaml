@@ -13,8 +13,8 @@ importers:
         version: 10.6.0
     devDependencies:
       adminforth:
-        specifier: ^3.0.1
-        version: 3.35.1(@types/node@26.6.6)(express@5.3.0(supports-color@7.2.0))
+        specifier: ^4.7.3
+        version: 4.27.1(@types/node@26.6.6)(express@5.3.0(supports-color@7.2.0))
       semantic-release:
         specifier: ^24.2.9
         version: 24.2.9(supports-color@7.2.0)(typescript@5.9.3)
@@ -378,8 +378,8 @@ packages:
     resolution: {integrity: sha512-5cvg6CtKwfgdmVqY1WIiXKc3Q1bkRqGLi+2W/6ao+6Y7gu/RCwRuAhGEzh5B4KlszSuTLgZYuqFqo5bImjNKng==}
     engines: {node: '>= 0.6'}
 
-  adminforth@3.35.1:
-    resolution: {integrity: sha512-BMVJcJ5yr03MgLf66Fg8k1+gjhtY5Uent8U3Z5CqYUx9iOBDQU0IdGw8QJtY9Tdt+uxy2jpq+c3PZ+L/vJZ2ww==}
+  adminforth@4.27.1:
+    resolution: {integrity: sha512-9KPytz+OsIh0a8X5KUHT6OQ9hWcZSnvIuvcWzudKR1rcFQKGPGlLuhwgxydHtTMeGTz5QS2JlYDmB5jwLt/WeA==}
     engines: {node: ^22.12.0 || ^24.0.0 || ^26.0.0}
     hasBin: true
     peerDependencies:
@@ -2637,7 +2637,7 @@ snapshots:
       mime-types: 3.0.2
       negotiator: 1.1.0
 
-  adminforth@3.35.1(@types/node@26.6.6)(express@5.3.0(supports-color@7.2.0)):
+  adminforth@4.27.1(@types/node@26.6.6)(express@5.3.0(supports-color@7.2.0)):
     dependencies:
       '@babel/parser': 7.29.14
       '@faker-js/faker': 9.9.0
